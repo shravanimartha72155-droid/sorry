@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-start: #ffeef2;
+            --bg-end: #ffdde1;
+            --card-white: rgba(255, 255, 255, 0.9);
+            --heart-pink: #ff85a1;
+            --accent-purple: #a29bfe;
+            --text-main: #7d2e46;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bg-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+            opacity: 0;
+            animation: floatMagic var(--duration) ease-in-out forwards;
+        }
+
+        @keyframes floatMagic {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            10% { opacity: 1; }
+            50% { transform: translateY(-50vh) translateX(var(--drift)) scale(1.1) rotate(var(--spin)); }
+            100% { transform: translateY(-100vh) translateX(calc(var(--drift) * 1.5)) scale(0.9); opacity: 0; }
+        }
+
+        #startScreen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        #startScreen h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--heart-pink);
+            margin: 0;
+        }
+
+        .container {
+            display: none;
+            position: relative;
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 480px;
+        }
+
+        #text-box {
+            background: var(--card-white);
+            backdrop-filter: blur(8px);
+            padding: 30px 25px;
+            border-radius: 30px;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            box-shadow: 0 15px 35px rgba(255, 133, 161, 0.2);
+            border: 6px solid white;
+            line-height: 1.4;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .btn-wrapper {
+            display: none;
+            gap: 20px;
+            justify-content: center;
+            height: 60px;
+        }
+
+        button {
+            padding: 14px 36px;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.3rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        #yesBtn { background: var(--heart-pink); color: white; z-index: 10; }
+        #noBtn { background: var(--accent-purple); color: white; position: fixed; z-index: 99; }
+
+        #letterModal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 25px;
+            width: 85%;
+            max-width: 380px;
+            text-align: center;
+            z-index: 200;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        }
+
+        #letterModal h3 { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--heart-pink); margin: 0; }
+
+        .social-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+        .social-btns a { text-decoration: none; padding: 12px; border-radius: 12px; color: white; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; }
+        .call { background: #27ae60; } .wa { background: #25D366; } .insta { background: #e1306c; } .tg { background: #0088cc; }
+
+        canvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+    </style>
+</head>
+<body>
+
+<div id="startScreen">
+    <p>Please Tap</p>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="still.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworksCanvas"></canvas>
+
+<div class="container" id="mainWrapper">
+    <div id="text-box"></div>
+    <div class="btn-wrapper" id="buttonArea">
+        <button id="yesBtn">Accept😁❤️</button>
+        <button id="noBtn">Reject😡😏</button>
+    </div>
+</div>
+
+<div id="letterModal">
+    <h3>Thank You</h3>
+    <p>Please end the waiting and talk to me</p>
+    <div class="social-btns">
+        <a href="tel:+917032468610" class="call"><i class="fa-solid fa-phone"></i> Call</a>
+        <a href="https://wa.me/qr/PD7O7JTOCZT2I1" class="wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="https://www.instagram.com/himxnshuuu____?igsh=NDdidXBpYW50czkz" class="insta"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="https://t.me/+917032468610" class="tg"><i class="fa-brands fa-telegram"></i> Telegram</a>
+    </div>
+</div>
+
+<script>
+    const startScreen = document.getElementById("startScreen");
+    const mainWrapper = document.getElementById("mainWrapper");
+    const music = document.getElementById("bgMusic");
+    const textEl = document.getElementById("text-box");
+    const buttonArea = document.getElementById("buttonArea");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const letterModal = document.getElementById("letterModal");
+    const canvas = document.getElementById("fireworksCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+const messages = [
+  "Hiiiii 💖",
+  "I was originally saving this plan for our anniversary to surprise you 🎉",
+  "But my talent for messing things up and my foolish mistakes got in the way 🤦‍♂️",
+  "I couldn't hold back anymore, I really, really just want to talk to you baddlyy😩",
+  "Yesterday's Gmail thing was just a bahana to talk to youuu 😅",
+  "In these 5 years, 11 months, and 17 days, you've forgiven me so manyyy manyyy timesss 🙏",
+  "We've been through so many breakups and patch-ups💔🩹",
+  "I am truly sorry. I am ready to take any punishment, but please give me one more chance like every time 🙇‍♂️🥺",
+  "Will you please accept my apology? 🥺💕"
+];    let msgIndex = 0;
+    const emojis = ["💖","💕","💗","❤️","💝","✨","🌸"];
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+        constructor(x, y, color) {
+            this.x = x;
+            this.y = y;
+            this.color = color;
+            // Larger explosion radius
+            const angle = Math.random() * Math.PI * 2;
+            const force = Math.random() * 12 + 5; 
+            this.velocity = {
+                x: Math.cos(angle) * force,
+                y: Math.sin(angle) * force
+            };
+            this.alpha = 1;
+            this.friction = 0.95;
+            this.gravity = 0.12;
+            this.size = Math.random() * 4 + 2;
+        }
+        draw() {
+            ctx.save();
+            ctx.globalAlpha = this.alpha;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            // Add glow
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = this.color;
+            ctx.fill();
+            ctx.restore();
+        }
+        update() {
+            this.velocity.x *= this.friction;
+            this.velocity.y *= this.friction;
+            this.velocity.y += this.gravity;
+            this.x += this.velocity.x;
+            this.y += this.velocity.y;
+            this.alpha -= 0.008; // Slower fade for 3s effect
+        }
+    }
+
+    function createFirework(x, y) {
+        const colors = ['#ff85a1', '#ff0055', '#a29bfe', '#ffffff', '#ffd700', '#ff4d6d'];
+        // Huge amount of particles
+        for (let i = 0; i < 100; i++) {
+            particles.push(new Particle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+        }
+    }
+
+    function animate() {
+        requestAnimationFrame(animate);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+            if (p.alpha > 0) {
+                p.update();
+                p.draw();
+            } else {
+                particles.splice(i, 1);
+            }
+        });
+    }
+    animate();
+
+    function createEmoji() {
+        const el = document.createElement("div");
+        el.className = "bg-heart";
+        el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        const duration = Math.random() * 6 + 6;
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.top = "110vh";
+        el.style.fontSize = (Math.random() * 30 + 20) + "px";
+        el.style.setProperty('--drift', (Math.random() - 0.5) * 300 + "px");
+        el.style.setProperty('--duration', duration + "s");
+        el.style.setProperty('--spin', (Math.random() - 0.5) * 360 + "deg");
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000);
+    }
+    setInterval(createEmoji, 150);
+
+    startScreen.onclick = () => {
+        startScreen.style.display = "none";
+        mainWrapper.style.display = "block";
+        music.play().catch(()=>{});
+        runSequence();
+    };
+
+    function runSequence() {
+        if (msgIndex < messages.length) {
+            let t = messages[msgIndex], i = 0;
+            textEl.innerHTML = "";
+            let typing = setInterval(() => {
+                textEl.innerHTML += t[i++];
+                if (i >= t.length) {
+                    clearInterval(typing);
+                    setTimeout(() => { msgIndex++; runSequence(); }, 2000);
+                }
+            }, 60);
+        } else {
+            buttonArea.style.display = "flex";
+            const rect = yesBtn.getBoundingClientRect();
+            noBtn.style.top = rect.top + "px";
+            noBtn.style.left = (rect.right + 20) + "px";
+        }
+    }
+
+    noBtn.onmouseover = () => {
+        noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+        noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    };
+
+    yesBtn.onclick = () => {
+        textEl.innerHTML = "I LOVE YOU BABYYY JII😘💖";
+        buttonArea.style.display = "none";
+        noBtn.style.display = "none";
+
+        // Huge Firework Finale for 3 seconds
+        let fireworkInterval = setInterval(() => {
+            createFirework(
+                Math.random() * window.innerWidth, 
+                Math.random() * window.innerHeight * 0.7
+            );
+        }, 250); // New explosion every 250ms
+
+        // Stop fireworks and show letter after 3 seconds
+        setTimeout(() => {
+            clearInterval(fireworkInterval);
+            setTimeout(() => {
+                letterModal.style.display = "block";
+            }, 1000);
+        }, 3000);
+    };
+</script>
+
+</body>
+</html>
